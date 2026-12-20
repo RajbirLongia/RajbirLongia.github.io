@@ -45,22 +45,18 @@
       .site-section { border-top: 1px solid #e5e7eb; }
       .section-inner { max-width: 64rem; margin-inline: auto; padding: 2.75rem 1rem; }
       .section-heading { margin-bottom: 1.375rem; }
-      .section-heading::before { content: ""; display: block; width: 2rem; height: 3px; margin-bottom: .75rem; border-radius: 999px; background: #7964aa; }
-      #research { background: #f6f4fb; }
+      .section-heading::before { content: ""; display: block; width: 2rem; height: 3px; margin-bottom: .75rem; border-radius: 999px; background: #74808c; }
       #publications .section-heading::before { background: #537ba7; }
-      #contact { background: #f7f7f8; }
-      #contact .section-heading::before { background: #74808c; }
+      #research, #contact { background: #f7f7f8; }
       .interest-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
-      .interest-list li { padding: .85rem 1rem; border: 1px solid #e7e0f2; border-radius: .75rem; background: #fff; font-weight: 500; line-height: 1.5; }
+      .interest-list li { padding: .85rem 1rem; border: 1px solid #e5e7eb; border-radius: .75rem; background: #fff; font-weight: 500; line-height: 1.5; }
       .contact-links { display: flex; flex-wrap: wrap; gap: .875rem 1.5rem; }
       .contact-links a { overflow-wrap: anywhere; }
       .dark .site-section { border-color: #2c2c34; }
-      .dark #research { background: #17141e; }
-      .dark #contact { background: #151619; }
-      .dark .interest-list li { background: #1e1928; border-color: #393047; }
-      .dark .section-heading::before { background: #ad96df; }
+      .dark #research, .dark #contact { background: #151619; }
+      .dark .interest-list li { background: #1c1d20; border-color: #36373b; }
+      .dark .section-heading::before { background: #9da9b7; }
       .dark #publications .section-heading::before { background: #8aadd7; }
-      .dark #contact .section-heading::before { background: #9da9b7; }
       @media (min-width: 768px) {
         .section-inner { padding: 3.5rem 1.5rem; }
         .interest-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
