@@ -38,10 +38,35 @@
       .tab-btn[aria-selected="true"] { border-bottom-color: currentColor; }
       button:focus-visible, a:focus-visible, [role="tabpanel"]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
       [hidden] { display: none !important; }
+
+      /* Align section contents with the hero, but let dividers span the page. */
+      .site-section { border-top: 1px solid #e5e7eb; }
+      .section-inner { max-width: 64rem; margin-inline: auto; padding: 2.75rem 1rem; }
+      .section-heading { margin-bottom: 1.375rem; }
+      .section-heading::before { content: ""; display: block; width: 2rem; height: 3px; margin-bottom: .75rem; border-radius: 999px; background: #7964aa; }
+      #research { background: #f6f4fb; }
+      #publications .section-heading::before { background: #537ba7; }
+      #contact { background: #f7f7f8; }
+      #contact .section-heading::before { background: #74808c; }
+      .interest-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+      .interest-list li { padding: .85rem 1rem; border: 1px solid #e7e0f2; border-radius: .75rem; background: #fff; font-weight: 500; line-height: 1.5; }
+      .contact-links { display: flex; flex-wrap: wrap; gap: .875rem 1.5rem; }
+      .contact-links a { overflow-wrap: anywhere; }
+      .dark .site-section { border-color: #2c2c34; }
+      .dark #research { background: #17141e; }
+      .dark #contact { background: #151619; }
+      .dark .interest-list li { background: #1e1928; border-color: #393047; }
+      .dark .section-heading::before { background: #ad96df; }
+      .dark #publications .section-heading::before { background: #8aadd7; }
+      .dark #contact .section-heading::before { background: #9da9b7; }
+      @media (min-width: 768px) {
+        .section-inner { padding: 3.5rem 1.5rem; }
+        .interest-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
     </style>
     <link rel="stylesheet" href="assets/site.css" />
   </head>
-  <body class="h-full text-gray-900 dark:text-gray-100 bg-gradient-to-b from-white to-gray-50 dark:from-neutral-950 dark:to-neutral-900">
+  <body class="h-full text-gray-900 dark:text-gray-100 bg-white dark:bg-neutral-950">
     <div id="top"></div>
     <header class="sticky top-0 z-40 border-b border-gray-200/70 dark:border-gray-800/80 backdrop-blur bg-white/80 dark:bg-neutral-950/70">
       <nav aria-label="Main navigation" class="mx-auto max-w-5xl px-4 md:px-6">
@@ -138,74 +163,67 @@
       </div>
     </section>
 
-    <main class="mx-auto max-w-5xl px-4 md:px-6 pb-20 mt-10 space-y-14">
-      <section id="research" class="scroll-mt-24">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Research Interests</h2>
-          <div class="flex-1 ml-6 h-px bg-gray-200 dark:bg-gray-800"></div>
-        </div>
-        <div class="card p-6">
-          <ul class="list-disc pl-6 space-y-2">
-            <li class="leading-relaxed">Scattering amplitudes</li>
-            <li class="leading-relaxed">Cosmological correlators</li>
-            <li class="leading-relaxed">Feynman/Euler-Mellin integrals</li>
+    <main class="mt-10 md:mt-14">
+      <section id="research" class="site-section scroll-mt-24" aria-labelledby="research-heading">
+        <div class="section-inner">
+          <h2 id="research-heading" class="section-heading text-2xl md:text-3xl font-semibold tracking-tight">Research Interests</h2>
+          <ul class="interest-list" role="list">
+            <li>Scattering amplitudes</li>
+            <li>Cosmological correlators</li>
+            <li>Feynman/Euler-Mellin integrals</li>
           </ul>
         </div>
       </section>
 
-      <section id="publications" class="scroll-mt-24">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Publications &amp; Preprints</h2>
-          <div class="flex-1 ml-6 h-px bg-gray-200 dark:bg-gray-800"></div>
-        </div>
+      <section id="publications" class="site-section scroll-mt-24" aria-labelledby="publications-heading">
+        <div class="section-inner">
+          <h2 id="publications-heading" class="section-heading text-2xl md:text-3xl font-semibold tracking-tight">Publications &amp; Preprints</h2>
 
-        <div class="card p-4">
-          <div role="tablist" aria-label="Publication categories" class="flex gap-2 border-b border-gray-200 dark:border-gray-800 px-2">
-            <button class="tab-btn px-2 py-2 text-sm font-medium border-b-2 border-transparent" data-tab="all" type="button" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true" tabindex="0">All</button>
-            <button class="tab-btn px-2 py-2 text-sm font-medium border-b-2 border-transparent" data-tab="preprints" type="button" role="tab" id="tab-preprints" aria-controls="panel-preprints" aria-selected="false" tabindex="-1">Preprints</button>
-            <button class="tab-btn px-2 py-2 text-sm font-medium border-b-2 border-transparent" data-tab="prep" type="button" role="tab" id="tab-prep" aria-controls="panel-prep" aria-selected="false" tabindex="-1">In preparation</button>
-          </div>
-          <div class="p-4">
-            <div class="tab-panel" data-tab="all" role="tabpanel" id="panel-all" aria-labelledby="tab-all" tabindex="0">
-              <article class="space-y-2">
-                <h3 class="font-semibold leading-relaxed">
-                  <a href="https://arxiv.org/abs/2610.40355" target="_blank" rel="noreferrer" class="hover:underline">Bounds on the Diagonal Degree of the Biadjoint Scalar Amplitude Matrix</a>
-                </h3>
-                <p class="text-sm text-gray-600 dark:text-gray-300">Freddy Cachazo and Rajbir Longia</p>
-                <p class="text-sm text-gray-600 dark:text-gray-300">Preprint (2026) &middot; <a href="https://arxiv.org/abs/2610.40355" target="_blank" rel="noreferrer" class="underline">arXiv:2610.40355</a></p>
-              </article>
+          <div class="card p-4">
+            <div role="tablist" aria-label="Publication categories" class="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-800 px-2">
+              <button class="tab-btn px-2 py-2 text-sm font-medium border-b-2 border-transparent" data-tab="all" type="button" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true" tabindex="0">All</button>
+              <button class="tab-btn px-2 py-2 text-sm font-medium border-b-2 border-transparent" data-tab="preprints" type="button" role="tab" id="tab-preprints" aria-controls="panel-preprints" aria-selected="false" tabindex="-1">Preprints</button>
+              <button class="tab-btn px-2 py-2 text-sm font-medium border-b-2 border-transparent" data-tab="prep" type="button" role="tab" id="tab-prep" aria-controls="panel-prep" aria-selected="false" tabindex="-1">In preparation</button>
             </div>
-            <div class="tab-panel" data-tab="preprints" role="tabpanel" id="panel-preprints" aria-labelledby="tab-preprints" tabindex="0" hidden>
-              <article class="space-y-2">
-                <h3 class="font-semibold leading-relaxed">
-                  <a href="https://arxiv.org/abs/2610.40355" target="_blank" rel="noreferrer" class="hover:underline">Bounds on the Diagonal Degree of the Biadjoint Scalar Amplitude Matrix</a>
-                </h3>
-                <p class="text-sm text-gray-600 dark:text-gray-300">Freddy Cachazo and Rajbir Longia</p>
-                <p class="text-sm text-gray-600 dark:text-gray-300">Preprint (2026) &middot; <a href="https://arxiv.org/abs/2610.40355" target="_blank" rel="noreferrer" class="underline">arXiv:2610.40355</a></p>
-              </article>
-            </div>
-            <div class="tab-panel" data-tab="prep" role="tabpanel" id="panel-prep" aria-labelledby="tab-prep" tabindex="0" hidden>
-              <p class="text-sm text-gray-600 dark:text-gray-300 text-center">Coming soon.</p>
+            <div class="p-4">
+              <div class="tab-panel" data-tab="all" role="tabpanel" id="panel-all" aria-labelledby="tab-all" tabindex="0">
+                <article class="space-y-2">
+                  <h3 class="font-semibold leading-relaxed">
+                    <a href="https://arxiv.org/abs/2610.40355" target="_blank" rel="noreferrer" class="hover:underline">Bounds on the Diagonal Degree of the Biadjoint Scalar Amplitude Matrix</a>
+                  </h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-300">Freddy Cachazo and Rajbir Longia</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-300">Preprint (2026) &middot; <a href="https://arxiv.org/abs/2610.40355" target="_blank" rel="noreferrer" class="underline">arXiv:2610.40355</a></p>
+                </article>
+              </div>
+              <div class="tab-panel" data-tab="preprints" role="tabpanel" id="panel-preprints" aria-labelledby="tab-preprints" tabindex="0" hidden>
+                <article class="space-y-2">
+                  <h3 class="font-semibold leading-relaxed">
+                    <a href="https://arxiv.org/abs/2610.40355" target="_blank" rel="noreferrer" class="hover:underline">Bounds on the Diagonal Degree of the Biadjoint Scalar Amplitude Matrix</a>
+                  </h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-300">Freddy Cachazo and Rajbir Longia</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-300">Preprint (2026) &middot; <a href="https://arxiv.org/abs/2610.40355" target="_blank" rel="noreferrer" class="underline">arXiv:2610.40355</a></p>
+                </article>
+              </div>
+              <div class="tab-panel" data-tab="prep" role="tabpanel" id="panel-prep" aria-labelledby="tab-prep" tabindex="0" hidden>
+                <p class="text-sm text-gray-600 dark:text-gray-300 text-center">Coming soon.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="scroll-mt-24">
-        <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Contact</h2>
-          <div class="flex-1 ml-6 h-px bg-gray-200 dark:bg-gray-800"></div>
-        </div>
-        <div class="card p-6 text-sm">
-          <div class="space-y-3">
-            <div class="flex items-center gap-2">
-              <i data-lucide="mail" class="h-4 w-4"></i>
-              <a class="underline" href="mailto:rlongia@uwaterloo.ca">rlongia@uwaterloo.ca</a>
-            </div>
-            <div class="flex items-center gap-2">
-              <i data-lucide="book-open" class="h-4 w-4"></i>
-              <a class="underline" href="https://scholar.google.com/citations?user=gZsi7kIAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
-            </div>
+      <section id="contact" class="site-section scroll-mt-24" aria-labelledby="contact-heading">
+        <div class="section-inner">
+          <h2 id="contact-heading" class="section-heading text-2xl md:text-3xl font-semibold tracking-tight">Contact</h2>
+          <div class="contact-links text-sm">
+              <div class="flex items-center gap-2">
+                <i data-lucide="mail" class="h-4 w-4"></i>
+                <a class="underline" href="mailto:rlongia@uwaterloo.ca">rlongia@uwaterloo.ca</a>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="book-open" class="h-4 w-4"></i>
+                <a class="underline" href="https://scholar.google.com/citations?user=gZsi7kIAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+              </div>
           </div>
         </div>
       </section>
